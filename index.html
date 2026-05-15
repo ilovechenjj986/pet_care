@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paw Spa 寵物洗護</title>
+  <meta name="description" content="Paw Spa 提供犬貓洗澡、美容修剪、皮毛護理與到府接送服務。">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2433;
+      --muted: #667085;
+      --line: #dde4e8;
+      --paper: #fbfaf7;
+      --panel: #ffffff;
+      --mint: #76b7a5;
+      --mint-dark: #24766b;
+      --coral: #f06f5f;
+      --amber: #f6c76f;
+      --blue: #5c8dcc;
+      --shadow: 0 18px 50px rgba(29, 36, 51, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 20;
+      background: rgba(251, 250, 247, 0.88);
+      border-bottom: 1px solid rgba(221, 228, 232, 0.9);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 32px));
+      min-height: 68px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--mint-dark);
+      color: #fff;
+      font-size: 21px;
+      box-shadow: 0 8px 20px rgba(36, 118, 107, 0.26);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: #394150;
+      font-size: 15px;
+    }
+
+    .nav-links a {
+      padding-block: 8px;
+    }
+
+    .nav-cta,
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-cta,
+    .btn-primary {
+      padding: 0 22px;
+      color: #fff;
+      background: var(--coral);
+      box-shadow: 0 10px 22px rgba(240, 111, 95, 0.24);
+    }
+
+    .btn-secondary {
+      padding: 0 20px;
+      color: var(--mint-dark);
+      background: #e6f4ef;
+    }
+
+    .nav-cta:hover,
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      min-height: 92vh;
+      padding: 112px 0 58px;
+      display: grid;
+      align-items: end;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(22, 32, 43, 0.74), rgba(22, 32, 43, 0.24) 55%, rgba(22, 32, 43, 0.08)),
+        url("https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1800&q=82") center 42% / cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 140px;
+      background: linear-gradient(0deg, var(--paper), rgba(251, 250, 247, 0));
+      pointer-events: none;
+    }
+
+    .hero-inner,
+    .section-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy {
+      width: min(630px, 100%);
+      padding-bottom: 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 16px;
+      color: #dff5ef;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: clamp(44px, 8vw, 92px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero-copy p {
+      width: min(560px, 100%);
+      margin-bottom: 28px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 19px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      width: min(760px, 100%);
+      background: rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 8px;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+    }
+
+    .stat {
+      min-height: 92px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .stat strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 25px;
+      line-height: 1.15;
+    }
+
+    .stat span {
+      display: block;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 14px;
+    }
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 34px;
+    }
+
+    .section-head h2 {
+      max-width: 600px;
+      margin-bottom: 0;
+      font-size: clamp(30px, 4.8vw, 48px);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      max-width: 420px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-card,
+    .price-card,
+    .review-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 8px 26px rgba(29, 36, 51, 0.06);
+    }
+
+    .service-card {
+      min-height: 256px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font-size: 24px;
+      background: #eff8f4;
+    }
+
+    .service-card h3 {
+      margin: 22px 0 8px;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .service-card p {
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .service-card span {
+      color: var(--mint-dark);
+      font-weight: 800;
+    }
+
+    .feature-band {
+      background: #eaf4f0;
+    }
+
+    .feature-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .feature-photo {
+      min-height: 520px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(36, 118, 107, 0.18);
+    }
+
+    .step:last-child {
+      border-bottom: 0;
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--mint-dark);
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin-bottom: 4px;
+      font-size: 21px;
+    }
+
+    .step p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .pricing {
+      background: #fff;
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .price-card {
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-card.featured {
+      border-color: rgba(240, 111, 95, 0.55);
+      box-shadow: 0 20px 48px rgba(240, 111, 95, 0.15);
+    }
+
+    .badge {
+      display: inline-flex;
+      margin-bottom: 16px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: #7a3d00;
+      background: #fff0cc;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .price-card h3 {
+      margin-bottom: 6px;
+      font-size: 25px;
+    }
+
+    .price {
+      margin: 12px 0 18px;
+      font-size: 38px;
+      line-height: 1;
+      font-weight: 900;
+      color: var(--mint-dark);
+    }
+
+    .price small {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .price-card ul {
+      min-height: 164px;
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+      color: #445064;
+    }
+
+    .price-card li {
+      padding: 8px 0;
+      border-bottom: 1px solid #edf1f3;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 0.9fr;
+      grid-auto-rows: 230px;
+      gap: 14px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+      box-shadow: 0 8px 22px rgba(29, 36, 51, 0.08);
+    }
+
+    .gallery-grid img:first-child {
+      grid-row: span 2;
+    }
+
+    .reviews {
+      background: #263241;
+      color: #fff;
+    }
+
+    .reviews .section-head p {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .review-card {
+      padding: 22px;
+      color: var(--ink);
+    }
+
+    .review-card p {
+      color: #405066;
+    }
+
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      font-weight: 800;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .booking {
+      padding-bottom: 36px;
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+      gap: 38px;
+      align-items: start;
+    }
+
+    .contact-panel {
+      padding: 30px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--mint-dark);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-panel h2 {
+      margin-bottom: 14px;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.1;
+    }
+
+    .contact-panel p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      min-height: 40px;
+      color: rgba(255, 255, 255, 0.94);
+      font-weight: 700;
+    }
+
+    form {
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 10px 32px rgba(29, 36, 51, 0.08);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid #ccd6dd;
+      border-radius: 8px;
+      padding: 11px 13px;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--mint-dark);
+      box-shadow: 0 0 0 4px rgba(118, 183, 165, 0.2);
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .form-note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .site-footer {
+      padding: 28px 0 34px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: #fff;
+    }
+
+    .footer-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        min-height: 62px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: 88vh;
+        padding-top: 98px;
+      }
+
+      .hero-copy p {
+        font-size: 17px;
+      }
+
+      .hero-stats,
+      .service-grid,
+      .price-grid,
+      .review-grid,
+      .feature-layout,
+      .booking-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: grid;
+      }
+
+      .feature-photo {
+        min-height: 360px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 190px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .brand span {
+        display: none;
+      }
+
+      .nav-cta {
+        min-height: 40px;
+        padding-inline: 16px;
+        font-size: 14px;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-bottom: 42px;
+        background-position: 58% center;
+      }
+
+      .hero-copy {
+        padding-bottom: 24px;
+      }
+
+      h1 {
+        font-size: 44px;
+      }
+
+      .hero-stats {
+        gap: 0;
+      }
+
+      .stat {
+        min-height: auto;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 220px;
+      }
+
+      .gallery-grid img:first-child {
+        grid-row: auto;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="主要導覽">
+      <a class="brand" href="#top" aria-label="Paw Spa 首頁">
+        <span class="brand-mark">🐾</span>
+        <span>Paw Spa 寵物洗護</span>
+      </a>
+      <div class="nav-links" aria-label="頁面區段">
+        <a href="#services">服務</a>
+        <a href="#process">流程</a>
+        <a href="#pricing">價目</a>
+        <a href="#booking">預約</a>
+      </div>
+      <a class="nav-cta" href="#booking">立即預約</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Paw Spa 寵物洗護主視覺">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">犬貓洗澡・造型修剪・皮毛護理</p>
+          <h1>Paw Spa 寵物洗護</h1>
+          <p>用溫柔手法、透明流程與分齡照護，讓毛孩從洗澡到吹整都自在安心。提供預約制美容、基礎健檢與市區接送。</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#booking">預約洗護</a>
+            <a class="btn-secondary" href="#pricing">查看價目</a>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="服務亮點">
+          <div class="stat">
+            <strong>1 對 1</strong>
+            <span>美容師專責照護</span>
+          </div>
+          <div class="stat">
+            <strong>低壓吹整</strong>
+            <span>敏感毛孩友善</span>
+          </div>
+          <div class="stat">
+            <strong>接送服務</strong>
+            <span>台北市區可安排</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>乾淨、蓬鬆，也照顧牠的情緒</h2>
+          <p>每次洗護前先確認皮膚、耳朵、指甲與毛結狀況，再依犬貓個性調整節奏。</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <div>
+              <div class="icon" aria-hidden="true">🛁</div>
+              <h3>基礎洗澡</h3>
+              <p>清潔、潤毛、吹整、耳道清潔、腳底毛與肛門腺基礎整理。</p>
+            </div>
+            <span>適合日常保養</span>
+          </article>
+          <article class="service-card">
+            <div>
+              <div class="icon" aria-hidden="true">✂️</div>
+              <h3>美容修剪</h3>
+              <p>依品種、季節與生活習慣設計造型，兼顧好整理與可愛比例。</p>
+            </div>
+            <span>造型前充分溝通</span>
+          </article>
+          <article class="service-card">
+            <div>
+              <div class="icon" aria-hidden="true">🌿</div>
+              <h3>皮毛護理</h3>
+              <p>針對乾燥、油脂、換毛與敏感膚況，搭配溫和洗劑與護毛方案。</p>
+            </div>
+            <span>可加購精緻護理</span>
+          </article>
+          <article class="service-card">
+            <div>
+              <div class="icon" aria-hidden="true">🚗</div>
+              <h3>接送預約</h3>
+              <p>忙碌家庭可安排定點接送，抵達、洗護完成與返家皆會通知。</p>
+            </div>
+            <span>需提前確認時段</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-band" id="process">
+      <div class="section-inner feature-layout">
+        <div class="feature-photo">
+          <img src="https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?auto=format&fit=crop&w=1000&q=82" alt="美容師溫柔照護洗澡後的狗狗">
+        </div>
+        <div>
+          <div class="section-head">
+            <h2>四個步驟，讓毛孩知道自己很安全</h2>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step-number">1</div>
+              <div>
+                <h3>入店評估</h3>
+                <p>確認身體狀態、毛結程度與近期健康紀錄，必要時先調整服務內容。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">2</div>
+              <div>
+                <h3>溫和清潔</h3>
+                <p>使用適膚洗劑分區清洗，避開眼鼻耳，降低緊張與刺激感。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">3</div>
+              <div>
+                <h3>吹整修護</h3>
+                <p>依毛量與耐受度控制風量，邊梳理邊檢查皮膚與毛根狀況。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-number">4</div>
+              <div>
+                <h3>回報紀錄</h3>
+                <p>完成後提供照片與照護提醒，讓下次洗護更快進入穩定節奏。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>清楚價目，依體型與毛況微調</h2>
+          <p>以下為基礎參考，實際費用會依體重、毛結、攻擊性、特殊照護需求現場確認。</p>
+        </div>
+        <div class="price-grid">
+          <article class="price-card">
+            <span class="badge">日常</span>
+            <h3>基礎洗澡</h3>
+            <div class="price">NT$700 <small>起</small></div>
+            <ul>
+              <li>犬貓專用洗劑</li>
+              <li>耳朵清潔與指甲修剪</li>
+              <li>腳底毛、腹毛基礎整理</li>
+              <li>完成照與照護提醒</li>
+            </ul>
+            <a class="btn-secondary" href="#booking">選擇方案</a>
+          </article>
+          <article class="price-card featured">
+            <span class="badge">熱門</span>
+            <h3>美容全套</h3>
+            <div class="price">NT$1,300 <small>起</small></div>
+            <ul>
+              <li>基礎洗澡全項目</li>
+              <li>全身造型修剪</li>
+              <li>毛結梳理與輪廓整理</li>
+              <li>造型前後照片紀錄</li>
+            </ul>
+            <a class="btn-primary" href="#booking">預約熱門方案</a>
+          </article>
+          <article class="price-card">
+            <span class="badge">護理</span>
+            <h3>皮毛調理</h3>
+            <div class="price">NT$1,000 <small>起</small></div>
+            <ul>
+              <li>敏感肌溫和清潔</li>
+              <li>深層潤毛與保濕</li>
+              <li>換毛期梳廢毛</li>
+              <li>居家保養建議</li>
+            </ul>
+            <a class="btn-secondary" href="#booking">選擇方案</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>洗完不只香，也要看得出精神</h2>
+          <p>舒適空間、分區等待、乾淨工具與即時紀錄，是 Paw Spa 每天的基本功。</p>
+        </div>
+        <div class="gallery-grid" aria-label="店內與洗護照片">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1000&q=82" alt="兩隻乾淨蓬鬆的狗狗">
+          <img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=900&q=82" alt="寵物美容修剪工具">
+          <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=900&q=82" alt="小狗洗護後放鬆休息">
+          <img src="https://images.unsplash.com/photo-1601758125946-6ec2ef64daf8?auto=format&fit=crop&w=900&q=82" alt="主人抱著狗狗">
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <div class="section-inner">
+        <div class="section-head">
+          <h2>熟客最常說：牠願意再來</h2>
+          <p>我們重視毛孩的身體清潔，也重視牠們每一次進門時的心情。</p>
+        </div>
+        <div class="review-grid">
+          <article class="review-card">
+            <p>「我家柴犬很怕吹風，美容師會分段休息，回家後也沒有焦躁抓癢，真的安心很多。」</p>
+            <div class="reviewer">
+              <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80" alt="顧客 Mina">
+              <span>Mina / 柴犬 Momo</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <p>「貓咪洗澡前會先讓牠熟悉環境，整個流程不硬來，照片回報也很仔細。」</p>
+            <div class="reviewer">
+              <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80" alt="顧客 Allen">
+              <span>Allen / 米克斯 Nori</span>
+            </div>
+          </article>
+          <article class="review-card">
+            <p>「剪完造型很好整理，腳底毛和耳朵也處理得很乾淨，接送時間準時。」</p>
+            <div class="reviewer">
+              <img class="avatar" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=160&q=80" alt="顧客 Joy">
+              <span>Joy / 貴賓 Pudding</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="section-inner booking-layout">
+        <aside class="contact-panel">
+          <h2>預約 Paw Spa</h2>
+          <p>填寫毛孩資料後，我們會在營業時間內回覆可預約時段。若有皮膚病史、年長犬貓或特殊行為，請先備註。</p>
+          <div class="contact-list">
+            <div class="contact-item">☎ 02-2345-8899</div>
+            <div class="contact-item">✉ hello@pawspa.example</div>
+            <div class="contact-item">📍 台北市大安區毛孩路 18 號</div>
+            <div class="contact-item">⏰ 週二至週日 10:00-19:00</div>
+          </div>
+        </aside>
+
+        <form action="#" method="post">
+          <div class="form-grid">
+            <label>
+              飼主姓名
+              <input type="text" name="name" placeholder="王小明" required>
+            </label>
+            <label>
+              聯絡電話
+              <input type="tel" name="phone" placeholder="0912-345-678" required>
+            </label>
+            <label>
+              毛孩名字
+              <input type="text" name="pet" placeholder="Lucky" required>
+            </label>
+            <label>
+              毛孩類型
+              <select name="type" required>
+                <option value="">請選擇</option>
+                <option>小型犬</option>
+                <option>中大型犬</option>
+                <option>貓咪</option>
+                <option>其他</option>
+              </select>
+            </label>
+            <label>
+              服務方案
+              <select name="service" required>
+                <option value="">請選擇</option>
+                <option>基礎洗澡</option>
+                <option>美容全套</option>
+                <option>皮毛調理</option>
+                <option>接送服務諮詢</option>
+              </select>
+            </label>
+            <label>
+              偏好日期
+              <input type="date" name="date" required>
+            </label>
+            <label class="full">
+              備註
+              <textarea name="message" placeholder="例如：容易緊張、皮膚敏感、需接送、希望保留毛長等"></textarea>
+            </label>
+          </div>
+          <button class="btn-primary" type="submit">送出預約需求</button>
+          <p class="form-note">此表單為靜態展示頁，不會真的送出資料；可依需求串接 Email、Google 表單或後端 API。</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 Paw Spa 寵物洗護</span>
+      <span>犬貓友善洗護・預約制服務・透明報價</span>
+    </div>
+  </footer>
+</body>
+</html>
