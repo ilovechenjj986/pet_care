@@ -330,6 +330,10 @@ export default function Home() {
                   偏好日期
                   <input type="date" name="date" required />
                 </label>
+                <label>
+                  期望到店時間
+                  <input type="time" name="arrivalTime" min="10:00" max="19:00" step="1800" required />
+                </label>
                 <label className="full">
                   備註
                   <textarea name="message" placeholder="例如：容易緊張、皮膚敏感、需接送、希望保留毛長等" />
