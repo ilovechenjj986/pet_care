@@ -342,7 +342,7 @@ export default function Home() {
               <button className="btn-primary" type="submit">
                 送出預約需求
               </button>
-              <p className="form-note">此表單為靜態展示頁，不會真的送出資料；可依需求串接 Email、Google 表單或後端 API。</p>
+              <p className="form-note">送出後將由專人回覆確認時段；此展示頁可依需求串接 Email、Google 表單或後端 API。</p>
             </form>
           </div>
         </section>
