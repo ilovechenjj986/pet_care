@@ -281,16 +281,28 @@ export default function Home() {
 
         <section className="booking" id="booking">
           <div className="section-inner booking-layout">
-            <aside className="contact-panel">
-              <h2>預約 Paw Spa</h2>
-              <p>填寫毛孩資料後，我們會在營業時間內回覆可預約時段。若有皮膚病史、年長犬貓或特殊行為，請先備註。</p>
-              <div className="contact-list">
-                <div className="contact-item">☎ 02-2345-8899</div>
-                <div className="contact-item">✉ hello@pawspa.example</div>
-                <div className="contact-item">📍 台北市大安區復興南路二段 160 巷 12 號 1 樓</div>
-                <div className="contact-item">⏰ 週二至週日 10:00-19:00</div>
+            <div className="store-stack">
+              <aside className="contact-panel">
+                <h2>預約 Paw Spa</h2>
+                <p>填寫毛孩資料後，我們會在營業時間內回覆可預約時段。若有皮膚病史、年長犬貓或特殊行為，請先備註。</p>
+                <div className="contact-list">
+                  <div className="contact-item">☎ 02-2345-8899</div>
+                  <div className="contact-item">✉ hello@pawspa.example</div>
+                  <div className="contact-item">📍 台北市大安區復興南路二段 160 巷 12 號 1 樓</div>
+                  <div className="contact-item">⏰ 週二至週日 10:00-19:00</div>
+                </div>
+              </aside>
+
+              <div className="store-map" aria-label="Paw Spa store map">
+                <iframe
+                  title="Paw Spa store map"
+                  src="https://www.google.com/maps?q=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BE%A9%E8%88%88%E5%8D%97%E8%B7%AF%E4%BA%8C%E6%AE%B5160%E5%B7%B712%E8%99%9F&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
               </div>
-            </aside>
+            </div>
 
             <form action="#" method="post">
               <div className="form-grid">
