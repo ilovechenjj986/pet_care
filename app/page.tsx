@@ -89,6 +89,24 @@ const reviews = [
     image: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=160&q=80",
     alt: "顧客 Joy",
     name: "Joy / 貴賓 Pudding"
+  },
+  {
+    quote: "第一次帶年紀大的狗狗去洗護，店員會先確認關節和皮膚狀況，整個過程很細心。",
+    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80",
+    alt: "顧客 Vivian",
+    name: "Vivian / 臘腸 Bao"
+  },
+  {
+    quote: "我最喜歡每次結束都有照片和小提醒，回家知道耳朵、指甲和皮膚要注意什麼。",
+    image: "https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=160&q=80",
+    alt: "顧客 Kai",
+    name: "Kai / 博美 Latte"
+  },
+  {
+    quote: "以前洗完常常毛打結，這次潤毛後維持很久，香味也自然不刺鼻。",
+    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80",
+    alt: "顧客 Sophie",
+    name: "Sophie / 布偶貓 Snow"
   }
 ];
 
@@ -265,16 +283,18 @@ export default function Home() {
               <h2>熟客最常說：牠願意再來</h2>
               <p>我們重視毛孩的身體清潔，也重視牠們每一次進門時的心情。</p>
             </div>
-            <div className="review-grid">
-              {reviews.map((review) => (
-                <article className="review-card" key={review.name}>
-                  <p>「{review.quote}」</p>
-                  <div className="reviewer">
-                    <img className="avatar" src={review.image} alt={review.alt} />
-                    <span>{review.name}</span>
-                  </div>
-                </article>
-              ))}
+            <div className="review-carousel" aria-label="客戶評價輪播">
+              <div className="review-track">
+                {[...reviews, ...reviews].map((review, index) => (
+                  <article className="review-card" key={`${review.name}-${index}`} aria-hidden={index >= reviews.length}>
+                    <p>「{review.quote}」</p>
+                    <div className="reviewer">
+                      <img className="avatar" src={review.image} alt={index >= reviews.length ? "" : review.alt} />
+                      <span>{review.name}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
