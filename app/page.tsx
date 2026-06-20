@@ -110,6 +110,12 @@ const reviews = [
   }
 ];
 
+function getTomorrowDateValue() {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  return tomorrow.toISOString().slice(0, 10);
+}
+
 const galleryImages = [
   {
     src: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1000&q=82",
@@ -130,6 +136,8 @@ const galleryImages = [
 ];
 
 export default function Home() {
+  const tomorrowDate = getTomorrowDateValue();
+
   return (
     <>
       <header className="site-header">
@@ -360,11 +368,11 @@ export default function Home() {
                 </label>
                 <label>
                   偏好日期
-                  <input type="date" name="date" required />
+                  <input type="date" name="date" defaultValue={tomorrowDate} required />
                 </label>
                 <label>
                   期望到店時間
-                  <input type="time" name="arrivalTime" min="10:00" max="19:00" step="1800" required />
+                  <input type="time" name="arrivalTime" min="09:30" max="19:00" step="1800" defaultValue="09:30" required />
                 </label>
                 <label className="full">
                   備註
